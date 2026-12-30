@@ -223,7 +223,7 @@ This setup makes it easier to identify backup issues instead of relying only on 
 
 ![CloudWatch Dashboard](docs/screenshots/monitoring/cloudwatch-dashboard.png)
 
-![Monitoring and Alarm Status](docs/screenshots/monitoring/monitoring&alarm_status.png)
+![Monitoring and Alarm Status](docs/screenshots/monitoring/monitoring-alarm-status.png)
 
 ## Terraform Implementation
 
