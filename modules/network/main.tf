@@ -1,5 +1,3 @@
-
-
 resource "aws_vpc" "main_vpc" {
   cidr_block           = var.vpc_cidr
   enable_dns_support   = true
@@ -9,6 +7,14 @@ resource "aws_vpc" "main_vpc" {
     Name = "${var.project_name}-vpc"
   })
 
+}
+
+resource "aws_default_security_group" "default" {
+  vpc_id = aws_vpc.main_vpc.id
+
+  tags = merge(var.common_tags, {
+    Name = "${var.project_name}-default-sg-locked"
+  })
 }
 
 resource "aws_internet_gateway" "main_igw" {
@@ -23,7 +29,7 @@ resource "aws_subnet" "public_subnet" {
   vpc_id                  = aws_vpc.main_vpc.id
   cidr_block              = var.public_subnet_cidr
   availability_zone       = var.availability_zone
-  map_public_ip_on_launch = true
+  map_public_ip_on_launch = false
 
   tags = merge(var.common_tags, {
     Name = "${var.project_name}-public-subnet"
