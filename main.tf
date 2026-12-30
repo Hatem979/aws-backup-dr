@@ -48,11 +48,11 @@ module "kms" {
 }
 
 module "backup" {
-  source         = "./modules/backup"
-  project_name   = var.project_name
-  vault_key_arn  = module.kms.key_arn
+  source        = "./modules/backup"
+  project_name  = var.project_name
+  vault_key_arn = module.kms.key_arn
   s3_bucket_arn = module.storage.bucket_arn
-  common_tags    = local.common_tags
+  common_tags   = local.common_tags
 }
 
 module "notifications" {
