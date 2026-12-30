@@ -7,7 +7,7 @@ variable "vault_key_arn" {
   type        = string
 }
 
-variable "s3_bucket_name" {
+variable "s3_bucket_arn" {
   description = "S3 bucket ARN to be protected"
   type        = string
 }
