@@ -113,9 +113,9 @@ resource "aws_backup_plan" "s3_backup_plan" {
   rule {
     rule_name         = "weekly-s3-backup"
     target_vault_name = aws_backup_vault.backup_vault.name
-    schedule          = "cron(0 7 ? * * *)"
+    schedule          = "cron(0 8 ? * SUN *)" # Weekly on Sunday at 8 AM UTC
     lifecycle {
-      delete_after = 7
+      delete_after = 28
     }
   }
 
@@ -134,7 +134,7 @@ resource "aws_backup_selection" "ec2_backup_selection" {
   selection_tag {
     type  = "STRINGEQUALS"
     key   = "Backup"
-    value = "true"
+    value = "enabled"
   }
   depends_on = [aws_iam_role_policy_attachment.backup_role_policy_attachment,
   aws_iam_role_policy.kms_backup_access]
