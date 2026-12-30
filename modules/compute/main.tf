@@ -67,6 +67,7 @@ resource "aws_instance" "backup_server" {
   associate_public_ip_address = true
   vpc_security_group_ids      = [aws_security_group.ssh_access.id]
   ebs_optimized               = true
+  iam_instance_profile        = aws_iam_instance_profile.backup_server.name
 
   metadata_options {
     http_endpoint               = "enabled"
