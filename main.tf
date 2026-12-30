@@ -51,7 +51,7 @@ module "backup" {
   source         = "./modules/backup"
   project_name   = var.project_name
   vault_key_arn  = module.kms.key_arn
-  s3_bucket_name = module.storage.bucket_arn
+  s3_bucket_arn = module.storage.bucket_arn
   common_tags    = local.common_tags
 }
 
