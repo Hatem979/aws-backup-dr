@@ -146,7 +146,7 @@ resource "aws_backup_selection" "s3_backup_selection" {
   plan_id      = aws_backup_plan.s3_backup_plan.id
 
   resources = [
-    var.s3_bucket_name
+    var.s3_bucket_arn
   ]
 
   depends_on = [aws_iam_role_policy_attachment.backup_role_policy_attachment,
