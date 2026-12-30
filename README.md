@@ -126,7 +126,7 @@ Two separate backup plans are configured to protect the different resource types
 
 EC2 instances are selected using the tag:
 
-`Backup = Enabled`
+`Backup = enabled`
 
 This allows backup eligibility to be controlled through resource tagging.
 
@@ -196,7 +196,7 @@ Recovery points were generated and verified in the AWS Backup vault.
 
 ![Backup Recovery Points](docs/screenshots/recovery-points/backup-recovery-points.png)
 
-### SNS Notifcations
+### SNS Notifications
 
 Confirmation of completed backup on my email
 
@@ -220,6 +220,10 @@ Backup operations are monitored through AWS services:
 - A CloudWatch dashboard provides visibility into backup job and recovery point metrics.
 
 This setup makes it easier to identify backup issues instead of relying only on manual checks.
+
+![CloudWatch Dashboard](docs/screenshots/monitoring/cloudwatch-dashboard.png)
+
+![Monitoring and Alarm Status](docs/screenshots/monitoring/monitoring&alarm_status.png)
 
 ## Terraform Implementation
 
@@ -291,8 +295,8 @@ Test evidence and screenshots are maintained in the `docs/` directory.
 Clone the repository:
 
 ```bash
-git clone https://github.com/Hatem979/crowtech-aws-backup-dr.git
-cd crowtech-aws-backup-dr
+git clone https://github.com/Hatem979/aws-backup-dr.git
+cd aws-backup-dr
 ```
 
 Initialize Terraform:
